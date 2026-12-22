@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e1621">
+<title>CS2 Hub</title>
+<style>
+:root{--r:#de9b35;--r2:color-mix(in srgb,var(--r) 65%,#fff);--glow:0 0 18px color-mix(in srgb,var(--r) 45%,transparent);--bg:#0e1621;--card:#182231;--t:#e9e6df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:var(--t);min-height:100vh;background:radial-gradient(circle at 20% 0,color-mix(in srgb,var(--r) 14%,#0e1621) 0,#0e1621 50%) fixed;transition:background .6s}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header{padding:44px 20px;text-align:center;border-bottom:3px solid var(--r);background:linear-gradient(135deg,#0a1119,#182231 60%,#2a2012);position:relative;overflow:hidden;z-index:1}
+header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(222,155,53,.05) 40px 42px);pointer-events:none}
+header h1{margin:0;font-size:clamp(30px,6vw,56px);letter-spacing:8px;color:var(--r);text-shadow:var(--glow);display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;animation:in .8s ease}
+header p{margin:8px 0 0;opacity:.7}
+.logo{color:var(--r);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--r) 60%,transparent));height:1.1em;width:auto;transition:color .4s}
+@keyframes in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:rgba(10,17,25,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+nav button{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;color:var(--t);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:12px 22px;border:0;background:var(--card);cursor:pointer;transition:.25s}
+nav button:hover{background:#26364a;transform:translateY(-2px)}nav button.on{background:linear-gradient(135deg,var(--r),color-mix(in srgb,var(--r) 70%,#000));color:#111;box-shadow:var(--glow)}
+main{max-width:980px;margin:auto;padding:20px;position:relative;z-index:1}section{display:none}section.on{display:block;animation:fade .45s ease}
+h2{font-size:26px;text-transform:uppercase;letter-spacing:3px;border-left:5px solid var(--r);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#1d2a3b,#141d2a);border:1px solid #2a3a4f;border-left:4px solid var(--r);padding:16px;border-radius:6px;transition:.25s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.card:hover{transform:translateY(-5px);box-shadow:var(--glow),0 8px 20px rgba(0,0,0,.4)}.card h3{margin:0 0 6px}
+.tag{font-size:12px;background:var(--r);color:#111;font-weight:700;letter-spacing:1px;padding:2px 9px;border-radius:10px;display:inline-block}
+select,input{padding:11px;background:var(--card);color:var(--t);border:2px solid #2a3a4f;border-radius:4px;font-size:15px;outline:0;min-width:200px;transition:.2s}
+select:focus,input:focus{border-color:var(--r);box-shadow:var(--glow)}
+.cta,.more{border:0;color:#111;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:linear-gradient(135deg,var(--r),color-mix(in srgb,var(--r) 70%,#000));clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:.25s;padding:13px 28px;margin-top:8px}
+.cta:hover,.more:hover{transform:scale(1.06);box-shadow:var(--glow);filter:brightness(1.1)}
+.more{background:transparent;color:var(--t);border:2px solid var(--r);padding:7px 16px;font-size:12px;margin:0}.more:hover,.more.open{background:var(--r);color:#111}
+table{width:100%;border-collapse:collapse;margin-top:14px;background:#141d2a;border-radius:8px;overflow:hidden}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #2a3a4f}th{background:#0a1119;color:var(--r);text-transform:uppercase;letter-spacing:1px;font-size:13px;cursor:pointer}
+tbody tr:hover{background:#1f2e42}.wrap{overflow-x:auto}
+.bar{height:12px;background:#0a1119;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--r) 70%,#000),var(--r2));box-shadow:var(--glow)}
+.bar.ct i{background:linear-gradient(90deg,#3a5a8c,#8fb2e8)}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px solid #2a3a4f}
+.wimg{width:100%;height:80px;object-fit:contain;margin:8px 0;filter:drop-shadow(0 4px 6px #000)}
+.ag{width:100%;height:170px;object-fit:contain;margin:6px 0}
+.mapcard{height:120px;border-radius:6px;display:flex;align-items:flex-end;padding:14px;font-size:30px;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin:14px 0;border:2px solid #2a3a4f}
+.det td{background:#0f1925;padding:18px;border-left:4px solid var(--r)}
+.opt{display:block;width:100%;margin:8px 0;padding:12px;background:var(--card);color:var(--t);border:2px solid #2a3a4f;cursor:pointer;font-size:15px;text-align:left;border-radius:4px;transition:.2s}
+.opt:hover{border-color:var(--r)}.opt.ok{background:#1f6b4a;border-color:#2ecc71}.opt.ko{background:#6b1f28;border-color:#e74c3c}
+.note{font-size:13px;opacity:.6;margin-top:20px}footer{text-align:center;padding:30px;opacity:.5;font-size:13px;position:relative;z-index:1}
+#top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--r);color:#111;font-size:20px;cursor:pointer;box-shadow:var(--glow);opacity:0;pointer-events:none;transition:.3s;z-index:20}#top.v{opacity:1;pointer-events:auto}
+#loader{position:fixed;inset:0;z-index:2000;background:#0a1119;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s,visibility .6s}#loader.off{opacity:0;visibility:hidden}
+#loader .logo{height:clamp(70px,16vw,120px);animation:pulse 1.2s ease-in-out infinite}
+#loader h2{margin:0;border:0;padding:0;font-size:clamp(16px,3.5vw,26px);letter-spacing:10px;opacity:.85}
+#loader .lb{width:min(300px,70vw);height:6px;background:#182231;overflow:hidden;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#loader .lb i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--r),transparent);animation:slide 1s linear infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.03)}}@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+#wipe{position:fixed;top:0;left:-30%;width:160%;height:100%;z-index:1500;pointer-events:none;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(110deg,#0a1119 0 70%,var(--r) 70% 100%)}
+#wipe.run{animation:wipe .75s cubic-bezier(.7,0,.3,1)}@keyframes wipe{0%{transform:translateX(-120%) skewX(-18deg)}50%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(120%) skewX(-18deg)}}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0a1119}::-webkit-scrollbar-thumb{background:var(--r);border-radius:5px}
+@media(max-width:600px){nav button{padding:10px 14px;font-size:11px}header h1{letter-spacing:4px}}
+</style></head><body>
+<canvas id="fx"></canvas>
+<div id="loader"><svg class="logo lg" viewBox="0 0 212 84" aria-label="CSH"><g fill="currentColor"><path d="M0 12 12 0 58 0 52 16 26 16 26 68 52 68 58 84 12 84 0 72ZM72 10 82 0 130 0 130 16 72 16ZM72 16 90 16 90 34 72 34ZM72 34 130 34 130 50 72 50ZM112 50 130 50 130 68 112 68ZM72 68 130 68 130 74 120 84 72 84ZM146 0 166 0 166 84 146 84ZM192 0 212 0 212 84 192 84ZM164 34 194 34 194 50 164 50Z"/></g></svg><h2>CS2 HUB</h2><div class="lb"><i></i></div></div><div id="wipe"></div>
+<header><h1><svg class="logo" viewBox="0 0 212 84" aria-label="CSH"><g fill="currentColor"><path d="M0 12 12 0 58 0 52 16 26 16 26 68 52 68 58 84 12 84 0 72ZM72 10 82 0 130 0 130 16 72 16ZM72 16 90 16 90 34 72 34ZM72 34 130 34 130 50 72 50ZM112 50 130 50 130 68 112 68ZM72 68 130 68 130 74 120 84 72 84ZM146 0 166 0 166 84 146 84ZM192 0 212 0 212 84 192 84ZM164 34 194 34 194 50 164 50Z"/></g></svg><span>CS2 HUB</span></h1><p>Maps, armes, agents, économie et astuces Counter-Strike 2</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="accueil" class="on"><h2>Bienvenue</h2>
+<p>Trouve la meilleure arme par map, compare les armes, prépare ton économie et entraîne-toi avec le quiz.</p>
+<div class="grid" id="stats"></div>
+<button class="cta" onclick="show('maps')">Voir les maps</button> <button class="cta" onclick="show('armes')">Voir les armes</button></section>
+
+<section id="maps"><h2>Maps</h2><select id="mapSel"></select><div id="mapRes"></div></section>
+
+<section id="armes"><h2>Armes</h2><select id="wCat"></select> <input id="wSearch" placeholder="Rechercher une arme...">
+<div class="grid" id="wGrid" style="margin-top:14px"></div></section>
+
+<section id="agents"><h2>Agents</h2><select id="aTeam"><option>Tous</option><option>Terroristes</option><option>Anti-terroristes</option></select> <input id="aSearch" placeholder="Rechercher un agent...">
+<div class="grid" id="aGrid" style="margin-top:14px"></div><button class="cta" id="aMore" hidden>Voir plus d'agents</button></section>
+
+<section id="eco"><h2>Économie</h2>
+<p>Entre ton argent : le site te montre ce que tu peux acheter.</p>
+<input id="eMoney" type="number" min="0" max="16000" placeholder="Argent (ex : 3900)"> <select id="eSide"><option>Terroristes</option><option>Anti-terroristes</option></select>
+<div id="eRes" style="margin-top:14px"></div>
+<h3>Gains par round</h3><div class="wrap"><table><tbody>
+<tr><td>Victoire du round</td><td><b>3 250 $</b></td></tr>
+<tr><td>Défaite (1re)</td><td><b>1 400 $</b></td></tr><tr><td>2 défaites d'affilée</td><td><b>1 900 $</b></td></tr><tr><td>3 défaites d'affilée</td><td><b>2 400 $</b></td></tr><tr><td>4 défaites d'affilée</td><td><b>2 900 $</b></td></tr><tr><td>5 défaites ou plus</td><td><b>3 400 $</b></td></tr>
+</tbody></table></div></section>
+
+<section id="lineups"><h2>Lineups</h2><p>Choisis une map et un type de grenade : le site ouvre une recherche YouTube.</p>
+<select id="lMap"></select> <select id="lType"><option>smokes</option><option>flashs</option><option>molotovs</option><option>grenades HE</option></select> <button class="cta" id="lGo">Chercher</button>
+<div class="grid" id="lTips" style="margin-top:18px"></div></section>
+
+<section id="rangs"><h2>Rangs</h2><h3>Premier (cote)</h3><div class="grid" id="prem"></div><h3>Compétitif</h3><div class="grid" id="comp"></div></section>
+
+<section id="roles"><h2>Rôles</h2><div class="grid" id="rGrid"></div></section>
+
+<section id="quiz"><h2>Quiz</h2><div id="qBox"><p>10 questions sur les armes : prix, équipe, chargeur.</p><button class="cta" id="qStart">Commencer</button></div></section>
+
+<section id="caisses"><h2>Caisses</h2><input id="cSearch" placeholder="Rechercher une caisse...">
+<div class="grid" id="cGrid" style="margin-top:14px"></div></section>
+
+<section id="about"><h2>À propos</h2><p>Site fan non officiel, non affilié à Valve. Counter-Strike 2 est une marque de Valve Corporation.</p>
+<p>Pool de maps (Active Duty) : Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke. Statistiques d'armes d'après les fichiers du jeu (build de décembre 2026). Images, agents et caisses : <a href="https://github.com/ByMykel/CSGO-API" style="color:var(--r)">CSGO-API</a>.</p>
+<p class="note">Les taux de victoire par map sont des valeurs d'exemple : modifie l'objet MAPS dans le fichier.</p></section>
+</main>
+<footer>CS2 Hub &copy; fan project</footer>
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+const $=s=>document.querySelector(s);
+/* ===== DONNÉES ===== */
+const W=[
+["Glock-18","Pistolets",200,"30",56,47,400,20,"T"],["P2000","Pistolets",200,"35",70,51,353,13,"CT"],["USP-S","Pistolets",200,"35",70,51,353,12,"CT"],
+["Dual Berettas","Pistolets",300,"38",87,57,500,30,"TCT"],["P250","Pistolets",300,"38",97,64,400,13,"TCT"],["CZ75-Auto","Pistolets",500,"31",96,78,600,12,"TCT"],
+["Five-SeveN","Pistolets",500,"32",116,91,400,20,"CT"],["Tec-9","Pistolets",500,"33",119,91,500,18,"T"],["R8 Revolver","Pistolets",600,"86",320,93,120,8,"TCT"],["Desert Eagle","Pistolets",700,"53",192,93,267,7,"TCT"],
+["MAC-10","SMG",1050,"29",66,57,800,30,"T"],["UMP-45","SMG",1200,"35",91,65,667,25,"TCT"],["MP9","SMG",1250,"26",62,60,857,30,"CT"],["PP-Bizon","SMG",1300,"27",68,63,750,64,"TCT"],["MP5-SD","SMG",1400,"28",70,63,750,30,"TCT"],["MP7","SMG",1400,"30",75,63,750,30,"TCT"],["P90","SMG",2350,"26",71,69,857,50,"TCT"],
+["Galil AR","Fusils",1800,"30",93,78,667,35,"T"],["FAMAS","Fusils",1950,"30",84,70,667,25,"CT"],["AK-47","Fusils",2700,"36",111,78,600,30,"T"],["M4A1-S","Fusils",2900,"38",92,70,600,20,"CT"],["M4A4","Fusils",2900,"33",92,70,667,30,"CT"],["SG 553","Fusils",3000,"30",120,100,545,30,"T"],["AUG","Fusils",3300,"28",100,90,600,30,"CT"],
+["SSG 08","Snipers",1700,"88",299,85,48,10,"TCT"],["AWP","Snipers",4750,"115",448,98,41,5,"TCT"],["G3SG1","Snipers",5000,"80",264,83,240,20,"T"],["SCAR-20","Snipers",5000,"80",264,83,240,20,"CT"],
+["Nova","Fusils à pompe",1050,"26 × 9","52 / plomb",50,68,8,"TCT"],["Sawed-Off","Fusils à pompe",1100,"32 × 8","96 / plomb",75,71,7,"T"],["MAG-7","Fusils à pompe",1300,"30 × 8","90 / plomb",75,71,5,"CT"],["XM1014","Fusils à pompe",2000,"20 × 6","64 / plomb",80,171,7,"TCT"],
+["Negev","Mitrailleuses",1700,"35",99,71,800,150,"TCT"],["M249","Mitrailleuses",5200,"32",102,80,750,100,"TCT"],["Zeus x27","Autre",200,"500",2000,100,400,1,"TCT"]
+].map(a=>({name:a[0],cat:a[1],price:a[2],dmg:a[3],head:a[4],ap:a[5],rpm:a[6],mag:a[7],side:a[8]}));
+const SIDE={T:"Terroristes",CT:"Anti-terroristes",TCT:"Les deux"};
+const MAPS={
+"Ancient":{ct:52.5,c:["#1f3d2b","#5a7d3a"],spots:"Mid, A principal, rampe B, caverne",ctw:"M4A1-S",tw:"AK-47",tips:["Contrôle le mid tôt pour couper les rotations.","Le site B demande de bons utilitaires pour les anti-terroristes.","Les terroristes gagnent souvent avec des exécutions rapides sur A."]},
+"Anubis":{ct:51.8,c:["#3b3320","#c79f4a"],spots:"Canal, mid, connecteur, eau",ctw:"AWP",tw:"AK-47",tips:["Le mid est décisif : l'AWP y est très forte.","Utilise des fumigènes pour traverser le canal.","Surveille les flancs par le connecteur."]},
+"Cache":{ct:50.9,c:["#2b2f36","#7b8794"],spots:"Mid, A principal, salle du soleil, couloirs B",ctw:"M4A4",tw:"AK-47",tips:["Prends le mid pour séparer les deux sites.","Les duels longue distance favorisent l'AWP et les fusils précis.","Les fumigènes de croisement sont essentiels."]},
+"Dust II":{ct:49.5,c:["#4a3a22","#d9b26a"],spots:"Long A, catwalk, tunnels B, double porte",ctw:"AWP",tw:"AK-47",tips:["Le Long A se joue avec flash et fumigène.","Garde un AWPer sur la double porte.","Les terroristes aiment les splits catwalk et tunnels."]},
+"Inferno":{ct:51.2,c:["#4a2a1c","#c76a3c"],spots:"Banane, appartements, mid, bibliothèque",ctw:"M4A1-S",tw:"AK-47",tips:["La banane se gagne avec des molotovs.","Les utilitaires de zone comptent plus que les duels purs.","Tiens le contrôle de la banane tôt."]},
+"Mirage":{ct:50.3,c:["#4a3b25","#d6a35c"],spots:"Palais, appartements, mid, connecteur, fenêtre",ctw:"M4A1-S",tw:"AK-47",tips:["Le mid donne l'accès aux deux sites.","Une fumigène au connecteur change toute la rotation.","Les terroristes gagnent avec des exécutions A coordonnées."]},
+"Nuke":{ct:54.1,c:["#223144","#5d7ba8"],spots:"Extérieur, rampe, secret, hangar",ctw:"M4A1-S",tw:"AK-47",tips:["Nuke est la map la plus favorable aux anti-terroristes.","Le contrôle de l'extérieur est la clé des terroristes.","Joue la verticalité avec les sons."]}};
+const ROLES=[["Entry fragger","Ouvre le round, prend les premiers duels et crée l'espace. Armes : AK-47, M4, pistolets."],["AWPer","Tient les angles longs et gagne des duels clés. Gère son argent car l'AWP coûte 4 750 $."],["Support","Lance flashs, fumigènes et molotovs pour son équipe. Joue souvent avec des SMG ou fusils économiques."],["Lurker","Joue seul, coupe les rotations et surprend l'ennemi par derrière. Demande du sang-froid."],["Capitaine (IGL)","Dirige l'équipe, choisit les stratégies et gère l'économie."]];
+const PREM=[["0 – 4 999","#b0c3d9"],["5 000 – 9 999","#8cc6ff"],["10 000 – 14 999","#5e98d9"],["15 000 – 19 999","#8847ff"],["20 000 – 24 999","#d32ce6"],["25 000 – 29 999","#eb4b4b"],["30 000 +","#ffd700"]];
+const COMP=["Silver 1","Silver 2","Silver 3","Silver 4","Silver Elite","Silver Elite Master","Gold Nova 1","Gold Nova 2","Gold Nova 3","Gold Nova Master","Master Guardian 1","Master Guardian 2","Master Guardian Elite","Distinguished Master Guardian","Legendary Eagle","Legendary Eagle Master","Supreme Master First Class","Global Elite"];
+/* ===== NAV / EFFETS ===== */
+const tabs=[["accueil","Accueil"],["maps","Maps"],["armes","Armes"],["agents","Agents"],["eco","Économie"],["lineups","Lineups"],["rangs","Rangs"],["roles","Rôles"],["quiz","Quiz"],["caisses","Caisses"],["about","À propos"]];
+$("#nav").innerHTML=tabs.map(([i,l])=>`<button data-t="${i}">${l}</button>`).join("");
+const COL={T:"#de9b35",CT:"#5d9bf0"};
+function setTheme(s){document.documentElement.style.setProperty("--r",COL[s]||COL.T)}
+function go(id){setTheme(null);document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));location.hash=id}
+let busy=false;function show(id){const c=document.querySelector("section.on");if(busy||(c&&c.id===id))return;busy=true;const w=$("#wipe");w.classList.remove("run");void w.offsetWidth;w.classList.add("run");setTimeout(()=>{go(id);scrollTo(0,0)},370);setTimeout(()=>{w.classList.remove("run");busy=false},760)}
+$("#nav").onclick=e=>e.target.dataset.t&&show(e.target.dataset.t);
+go(tabs.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):"accueil");
+addEventListener("scroll",()=>$("#top").classList.toggle("v",scrollY>300));
+const opt=(el,l)=>el.innerHTML=l.map(m=>`<option>${m}</option>`).join("");
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const fmt=n=>n.toLocaleString("fr-FR")+" $";
+/* ===== ACCUEIL ===== */
+const priciest=[...W].sort((a,b)=>b.price-a.price)[0];
+$("#stats").innerHTML=[["Maps",Object.keys(MAPS).length],["Armes",W.length],["Arme la plus chère",priciest.name+" "+fmt(priciest.price)]].map(([a,b])=>`<div class="card"><span class="tag">${a}</span><h3>${b}</h3></div>`).join("");
+/* ===== MAPS ===== */
+opt($("#mapSel"),Object.keys(MAPS));
+function renderMap(){const n=$("#mapSel").value,m=MAPS[n];
+$("#mapRes").innerHTML=`<div class="mapcard" style="background:linear-gradient(135deg,${m.c[0]},${m.c[1]})">${n}</div>
+<div class="grid"><div class="card"><span class="tag">Victoires CT</span><h3>${m.ct}%</h3><div class="bar ct"><i style="width:${m.ct}%"></i></div></div>
+<div class="card"><span class="tag">Victoires T</span><h3>${(100-m.ct).toFixed(1)}%</h3><div class="bar"><i style="width:${100-m.ct}%"></i></div></div>
+<div class="card"><span class="tag">Meilleure arme CT</span><h3>${m.ctw}</h3></div><div class="card"><span class="tag">Meilleure arme T</span><h3>${m.tw}</h3></div></div>
+<h3>Positions clés</h3><p>${m.spots}</p><h3>Conseils</h3><div class="grid">`+m.tips.map(t=>`<div class="card"><p>${t}</p></div>`).join("")+`</div>`}
+$("#mapSel").onchange=renderMap;renderMap();
+/* ===== ARMES ===== */
+const WIMG={};
+opt($("#wCat"),["Toutes",...new Set(W.map(w=>w.cat))]);
+function renderW(){const c=$("#wCat").value,q=$("#wSearch").value.toLowerCase();
+$("#wGrid").innerHTML=W.filter(w=>(c==="Toutes"||w.cat===c)&&w.name.toLowerCase().includes(q)).map(w=>`<div class="card"><span class="tag">${w.cat}</span><h3>${w.name}</h3>${WIMG[norm(w.name)]?`<img class="wimg" src="${WIMG[norm(w.name)]}" alt="">`:""}
+<div class="row"><span>Prix</span><b>${fmt(w.price)}</b></div><div class="row"><span>Équipe</span><b>${SIDE[w.side]}</b></div><div class="row"><span>Dégâts</span><b>${w.dmg}</b></div><div class="row"><span>Tête (casque)</span><b>${w.head}</b></div><div class="row"><span>Pénétration armure</span><b>${w.ap}%</b></div><div class="row"><span>Cadence</span><b>${w.rpm} cps/min</b></div><div class="row"><span>Chargeur</span><b>${w.mag}</b></div></div>`).join("")}
+$("#wCat").onchange=renderW;$("#wSearch").oninput=renderW;renderW();
+/* ===== AGENTS ===== */
+let AG=[],aShown=24;
+const teamOf=a=>{const s=JSON.stringify(a.team||a.side||"").toLowerCase();return /counter|anti|ct/.test(s)?"CT":"T"};
+function renderA(){const t=$("#aTeam").value,q=$("#aSearch").value.toLowerCase();
+const l=AG.filter(a=>(t==="Tous"||(t==="Terroristes")===(a.t==="T"))&&String(a.name).toLowerCase().includes(q));
+$("#aGrid").innerHTML=l.slice(0,aShown).map(a=>`<div class="card" data-team="${a.t}">${a.img?`<img class="ag" loading="lazy" src="${a.img}" alt="">`:""}<span class="tag">${a.t==="T"?"Terroristes":"Anti-terroristes"}</span><h3>${a.name}</h3><button class="more" data-i="${AG.indexOf(a)}">Voir plus ▾</button><div class="ad" hidden><p style="font-size:13px;opacity:.85">${a.desc||"Pas de description."}</p><span class="tag">${a.rar||"Agent"}</span></div></div>`).join("")||"<p>Agents indisponibles (connexion requise).</p>";
+$("#aMore").hidden=l.length<=aShown}
+$("#aTeam").onchange=()=>{aShown=24;renderA()};$("#aSearch").oninput=()=>{aShown=24;renderA()};$("#aMore").onclick=()=>{aShown+=24;renderA()};
+$("#aGrid").onclick=e=>{const b=e.target.closest(".more");if(!b)return;const d=b.nextElementSibling,o=d.hidden;
+document.querySelectorAll(".ad").forEach(x=>x.hidden=true);document.querySelectorAll("#aGrid .more").forEach(x=>{x.textContent="Voir plus ▾";x.classList.remove("open")});setTheme(null);
+if(o){d.hidden=false;b.textContent="Voir moins ▴";b.classList.add("open");setTheme(b.closest(".card").dataset.team)}};
+/* ===== ÉCONOMIE ===== */
+function renderE(){const m=parseInt($("#eMoney").value);if(isNaN(m)){$("#eRes").innerHTML="";return}
+const s=$("#eSide").value==="Terroristes"?"T":"CT";
+const l=W.filter(w=>w.price<=m&&(w.side==="TCT"||w.side===s)).sort((a,b)=>b.price-a.price);
+const adv=m>=4000?"Full buy : fusil + armure + utilitaires.":m>=2000?"Demi-achat : SMG ou fusil léger avec armure.":m>=800?"Force-buy ou économie : pistolet + armure.":"Économie : garde ton argent pour le round suivant.";
+$("#eRes").innerHTML=`<div class="card"><span class="tag">Conseil</span><h3>${adv}</h3></div><div class="grid" style="margin-top:14px">`+l.slice(0,12).map(w=>`<div class="card"><h3>${w.name}</h3><div class="row"><span>${w.cat}</span><b>${fmt(w.price)}</b></div></div>`).join("")+"</div>"}
+$("#eMoney").oninput=renderE;$("#eSide").onchange=renderE;
+/* ===== LINEUPS ===== */
+opt($("#lMap"),Object.keys(MAPS));
+$("#lGo").onclick=()=>open("https://www.youtube.com/results?search_query="+encodeURIComponent(`cs2 ${$("#lMap").value} ${$("#lType").value} lineups`),"_blank");
+$("#lTips").innerHTML=[["Repère fixe","Choisis un détail du décor pour viser toujours au même endroit."],["Position exacte","Place-toi précisément : un pas de côté change le lancer."],["Jump-throw","Beaucoup de lineups demandent un saut et un clic : entraîne-toi avec un bind."]].map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join("");
+/* ===== RANGS / RÔLES ===== */
+$("#prem").innerHTML=PREM.map(([n,c])=>`<div class="card" style="border-left-color:${c}"><h3 style="color:${c}">${n}</h3></div>`).join("");
+$("#comp").innerHTML=COMP.map((n,i)=>`<div class="card"><span class="tag">#${i+1}</span><h3>${n}</h3></div>`).join("");
+$("#rGrid").innerHTML=ROLES.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join("");
+/* ===== QUIZ ===== */
+let Q=[],qi=0,sc=0;const shuf=a=>[...a].sort(()=>Math.random()-.5);
+function mkQ(){const qs=[];for(let i=0;i<10;i++){const w=shuf(W)[0],k=i%3;
+if(k===0){const o=shuf([w.price,...shuf([...new Set(W.map(x=>x.price))].filter(p=>p!==w.price)).slice(0,3)]);qs.push({t:`Combien coûte le ${w.name} ?`,o:o.map(fmt),a:fmt(w.price)})}
+else if(k===1){qs.push({t:`Quelle équipe peut acheter le ${w.name} ?`,o:Object.values(SIDE),a:SIDE[w.side]})}
+else{const o=shuf([w.mag,...shuf([...new Set(W.map(x=>x.mag))].filter(p=>p!==w.mag)).slice(0,3)]);qs.push({t:`Combien de balles dans un chargeur de ${w.name} ?`,o:o.map(String),a:String(w.mag)})}}return qs}
+function showQ(){const b=$("#qBox");if(qi>=Q.length){b.innerHTML=`<h3>Score : ${sc} / ${Q.length}</h3><p>${sc>=8?"Excellent, tu es un vrai pro !":sc>=5?"Pas mal, continue !":"Tu peux progresser, réessaie !"}</p><button class="cta" id="qStart">Rejouer</button>`;$("#qStart").onclick=startQ;return}
+const q=Q[qi];b.innerHTML=`<span class="tag">Question ${qi+1}/${Q.length}</span><h3>${q.t}</h3>`+q.o.map(o=>`<button class="opt">${o}</button>`).join("");
+b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{b.querySelectorAll(".opt").forEach(y=>{y.disabled=true;if(y.textContent===q.a)y.classList.add("ok")});if(x.textContent===q.a)sc++;else x.classList.add("ko");setTimeout(()=>{qi++;showQ()},1000)})}
+function startQ(){Q=mkQ();qi=0;sc=0;showQ()}$("#qStart").onclick=startQ;
+/* ===== CAISSES ===== */
+let CR=[];
+function renderC(){const q=$("#cSearch").value.toLowerCase();
+$("#cGrid").innerHTML=CR.filter(c=>String(c.name).toLowerCase().includes(q)).slice(0,60).map(c=>`<div class="card">${c.img?`<img class="wimg" loading="lazy" src="${c.img}" alt="">`:""}<h3 style="font-size:15px">${c.name}</h3>${c.type?`<span class="tag">${c.type}</span>`:""}</div>`).join("")||"<p>Caisses indisponibles (connexion requise).</p>"}
+$("#cSearch").oninput=renderC;
+/* ===== DONNÉES EN LIGNE ===== */
+const BASE="https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/";
+async function jget(f){for(const l of["fr","en"]){try{const r=await fetch(BASE+l+"/"+f);if(r.ok)return await r.json()}catch(e){}}return null}
+async function load(){
+const [bw,ag,cr]=await Promise.all([jget("base_weapons.json"),jget("agents.json"),jget("crates.json")]);
+const arr=x=>Array.isArray(x)?x:(x?Object.values(x):[]);
+arr(bw).forEach(w=>{if(w&&w.name&&w.image)WIMG[norm(w.name)]=w.image});
+AG=arr(ag).map(a=>({name:a.name,img:a.image,desc:a.description,rar:a.rarity&&a.rarity.name,t:teamOf(a)})).filter(a=>a.name);
+CR=arr(cr).filter(c=>c&&c.name).map(c=>({name:c.name,img:c.image,type:c.type}));
+renderW();renderA();renderC()}
+const t0=Date.now();const hide=()=>setTimeout(()=>$("#loader").classList.add("off"),Math.max(0,1400-(Date.now()-t0)));
+load().then(hide,hide);setTimeout(hide,6000);
+/* ===== PARTICULES ===== */
+(function(){const c=$("#fx"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+let Wd,H,P=[],col="222,155,53",n=0;
+const rs=()=>{Wd=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(90,Math.floor(Wd*H/16000))},()=>({x:Math.random()*Wd,y:Math.random()*H,s:Math.random()*2.2+.6,v:Math.random()*.5+.15,d:Math.random()*.4-.2}))};
+addEventListener("resize",rs);rs();
+(function f(){if(n++%20==0){const v=getComputedStyle(document.documentElement).getPropertyValue("--r").trim();if(/^#[0-9a-f]{6}$/i.test(v))col=[1,3,5].map(i=>parseInt(v.substr(i,2),16)).join(",")}
+x.clearRect(0,0,Wd,H);
+P.forEach((p,i)=>{p.y-=p.v;p.x+=p.d;if(p.y<-5){p.y=H+5;p.x=Math.random()*Wd}if(p.x<-5)p.x=Wd+5;if(p.x>Wd+5)p.x=-5;
+x.fillStyle=`rgba(${col},${.25+p.s/6})`;x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fill();
+for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<9000){x.strokeStyle=`rgba(${col},${.12*(1-d/9000)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+requestAnimationFrame(f)})()})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
